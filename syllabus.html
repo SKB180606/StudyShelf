@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyShelf Syllabus</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #fffaf4;
+        --card: #ffffff;
+        --soft: #f8f1e8;
+        --border: #eadfce;
+        --text: #223127;
+        --muted: #6b7b72;
+        --green: #2f6b52;
+        --green-dark: #1f503c;
+        --yellow: #ffe7a8;
+        --pink-soft: #fce7f3;
+        --blue-soft: #dbeafe;
+        --shadow: 0 10px 30px rgba(34, 49, 39, 0.08);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        background: #fffaf4;
+      }
+
+      .logo h2 {
+        font-size: 1.4rem;
+        color: var(--green);
+      }
+
+      .logo p {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .nav-links a.active,
+      .nav-links a:hover {
+        color: var(--green);
+      }
+
+      .login-btn {
+        border: none;
+        background: var(--green);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .hero {
+        padding: 50px 5% 20px;
+      }
+
+      .hero .top-label {
+        color: var(--green);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        margin-bottom: 12px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+        line-height: 1.1;
+        margin-bottom: 14px;
+      }
+
+      .hero .subtitle {
+        max-width: 700px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 24px 5% 16px;
+      }
+
+      .filter-bar select,
+      .filter-bar input {
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: white;
+        font-family: inherit;
+        font-size: 0.95rem;
+        min-width: 240px;
+      }
+
+      .type-tabs {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 0 5% 24px;
+      }
+
+      .type-tabs button {
+        border: none;
+        background: var(--soft);
+        color: var(--green);
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .type-tabs button.active {
+        background: var(--green);
+        color: white;
+      }
+
+      .syllabus-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        padding: 0 5% 50px;
+      }
+
+      .subject-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .tag-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .tag {
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 999px;
+      }
+
+      .tag.subject {
+        background: var(--yellow);
+        color: #7a5a00;
+      }
+
+      .tag.theory {
+        background: var(--blue-soft);
+        color: #1e40af;
+      }
+
+      .tag.practical {
+        background: var(--pink-soft);
+        color: #9d174d;
+      }
+
+      .subject-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        line-height: 1.4;
+      }
+
+      .subject-card p {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      .open-btn {
+        width: 100%;
+        border: none;
+        background: var(--green);
+        color: white;
+        padding: 12px 16px;
+        border-radius: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      @media (max-width: 1000px) {
+        .syllabus-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 700px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .filter-bar {
+          flex-direction: column;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+          width: 100%;
+          min-width: unset;
+        }
+
+        .syllabus-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">
+        <h2>StudyShelf</h2>
+        <p>Your semester, organized.</p>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="notes.html">Notes</a>
+        <a href="#">PYQs</a>
+        <a href="syllabus.html" class="active">Syllabus</a>
+      </nav>
+
+      <button class="login-btn">Login</button>
+    </header>
+
+    <section class="hero">
+      <p class="top-label">Subject-wise syllabus browser</p>
+      <h1>Find Syllabus by Subject</h1>
+      <p class="subtitle">
+        Select a subject first, then choose whether you want the theory or
+        practical syllabus.
+      </p>
+    </section>
+
+    <section class="filter-bar">
+      <select>
+        <option>Select Subject</option>
+        <option>Microeconomics</option>
+        <option>Macroeconomics</option>
+        <option>Statistics</option>
+        <option>Computer Fundamentals</option>
+        <option>Mathematical Methods</option>
+        <option>Environmental Studies</option>
+      </select>
+
+      <input type="text" placeholder="Search topic or module..." />
+    </section>
+
+    <section class="type-tabs">
+      <button class="active">Theory</button>
+      <button>Practical</button>
+    </section>
+
+    <section class="syllabus-grid">
+      <article class="subject-card">
+        <div class="tag-row">
+          <span class="tag subject">Microeconomics</span>
+          <span class="tag theory">Theory</span>
+        </div>
+        <h3>Microeconomics Theory Syllabus</h3>
+        <p>
+          Includes demand analysis, consumer behaviour, elasticity, production,
+          and market equilibrium topics.
+        </p>
+        <button class="open-btn">View Syllabus</button>
+      </article>
+
+      <article class="subject-card">
+        <div class="tag-row">
+          <span class="tag subject">Statistics</span>
+          <span class="tag practical">Practical</span>
+        </div>
+        <h3>Statistics Practical Syllabus</h3>
+        <p>
+          Covers chart-making, data handling, averages, dispersion, and applied exercises.
+        </p>
+        <button class="open-btn">View Syllabus</button>
+      </article>
+
+      <article class="subject-card">
+        <div class="tag-row">
+          <span class="tag subject">Computer Fundamentals</span>
+          <span class="tag practical">Practical</span>
+        </div>
+        <h3>Computer Fundamentals Lab</h3>
+        <p>
+          Practical syllabus for basic computing, file handling, office tools, and system usage.
+        </p>
+        <button class="open-btn">View Syllabus</button>
+      </article>
+
+      <article class="subject-card">
+        <div class="tag-row">
+          <span class="tag subject">Mathematical Methods</span>
+          <span class="tag theory">Theory</span>
+        </div>
+        <h3>Mathematical Methods Theory</h3>
+        <p>
+          Functions, limits, differentiation, maxima-minima, and optimization tools.
+        </p>
+        <button class="open-btn">View Syllabus</button>
+      </article>
+
+      <article class="subject-card">
+        <div class="tag-row">
+          <span class="tag subject">Environmental Studies</span>
+          <span class="tag theory">Theory</span>
+        </div>
+        <h3>Environmental Studies Theory</h3>
+        <p>
+          Topics include sustainability, ecosystems, pollution, and environmental awareness.
+        </p>
+        <button class="open-btn">View Syllabus</button>
+      </article>
+
+      <article class="subject-card">
+        <div class="tag-row">
+          <span class="tag subject">Macroeconomics</span>
+          <span class="tag theory">Theory</span>
+        </div>
+        <h3>Macroeconomics Theory Syllabus</h3>
+        <p>
+          National income, inflation, employment, aggregate demand, and fiscal policy.
+        </p>
+        <button class="open-btn">View Syllabus</button>
+      </article>
+    </section>
+  </body>
+</html>

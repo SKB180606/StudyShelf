@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyShelf PYQs</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #fffaf4;
+        --card: #ffffff;
+        --soft: #f8f1e8;
+        --border: #eadfce;
+        --text: #223127;
+        --muted: #6b7b72;
+        --green: #2f6b52;
+        --green-dark: #1f503c;
+        --yellow: #ffe7a8;
+        --blue-soft: #dbeafe;
+        --purple-soft: #ede9fe;
+        --shadow: 0 10px 30px rgba(34, 49, 39, 0.08);
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        background: #fffaf4;
+      }
+
+      .logo h2 {
+        font-size: 1.4rem;
+        color: var(--green);
+      }
+
+      .logo p {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .nav-links a.active,
+      .nav-links a:hover {
+        color: var(--green);
+      }
+
+      .login-btn {
+        border: none;
+        background: var(--green);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .hero {
+        padding: 50px 5% 20px;
+      }
+
+      .hero .top-label {
+        color: var(--green);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        margin-bottom: 12px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+        line-height: 1.1;
+        margin-bottom: 14px;
+      }
+
+      .hero .subtitle {
+        max-width: 700px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 24px 5% 16px;
+      }
+
+      .filter-bar select,
+      .filter-bar input {
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: white;
+        font-family: inherit;
+        font-size: 0.95rem;
+        min-width: 240px;
+      }
+
+      .year-tabs {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 0 5% 24px;
+      }
+
+      .year-tabs button {
+        border: none;
+        background: var(--soft);
+        color: var(--green);
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .year-tabs button.active {
+        background: var(--green);
+        color: white;
+      }
+
+      .pyq-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        padding: 0 5% 50px;
+      }
+
+      .pyq-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .tag-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .tag {
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 999px;
+      }
+
+      .tag.subject {
+        background: var(--yellow);
+        color: #7a5a00;
+      }
+
+      .tag.year {
+        background: var(--blue-soft);
+        color: #1e40af;
+      }
+
+      .tag.paper {
+        background: var(--purple-soft);
+        color: #6d28d9;
+      }
+
+      .pyq-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        line-height: 1.4;
+      }
+
+      .pyq-card p {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+
+      .pyq-meta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .pyq-meta span {
+        background: var(--soft);
+        color: var(--green);
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .button-row {
+        display: flex;
+        gap: 12px;
+      }
+
+      .open-btn,
+      .download-btn {
+        flex: 1;
+        border: none;
+        padding: 12px 16px;
+        border-radius: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .open-btn {
+        background: var(--green);
+        color: white;
+      }
+
+      .download-btn {
+        background: var(--soft);
+        color: var(--green);
+        border: 1px solid var(--border);
+      }
+
+      @media (max-width: 1000px) {
+        .pyq-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 700px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          gap: 14px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .filter-bar {
+          flex-direction: column;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+          width: 100%;
+          min-width: unset;
+        }
+
+        .pyq-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .button-row {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">
+        <h2>StudyShelf</h2>
+        <p>Your semester, organized.</p>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="notes.html">Notes</a>
+        <a href="pyq.html" class="active">PYQs</a>
+        <a href="syllabus.html">Syllabus</a>
+      </nav>
+
+      <button class="login-btn">Login</button>
+    </header>
+
+    <section class="hero">
+      <p class="top-label">Past paper collection</p>
+      <h1>Previous Year Questions</h1>
+      <p class="subtitle">
+        Select a subject and filter papers by year to quickly find the PYQs you
+        need for revision and exam practice.
+      </p>
+    </section>
+
+    <section class="filter-bar">
+      <select>
+        <option>Select Subject</option>
+        <option>Microeconomics</option>
+        <option>Macroeconomics</option>
+        <option>Statistics</option>
+        <option>Computer Fundamentals</option>
+        <option>Mathematical Methods</option>
+        <option>Environmental Studies</option>
+      </select>
+
+      <input type="text" placeholder="Search paper topic..." />
+    </section>
+
+    <section class="year-tabs">
+      <button class="active">2026</button>
+      <button>2025</button>
+      <button>2024</button>
+      <button>2023</button>
+    </section>
+
+    <section class="pyq-grid">
+      <article class="pyq-card">
+        <div class="tag-row">
+          <span class="tag subject">Microeconomics</span>
+          <span class="tag year">2026</span>
+          <span class="tag paper">Final Exam</span>
+        </div>
+        <h3>Microeconomics 2026 Question Paper</h3>
+        <p>
+          Includes objective, short-answer, and long-answer economics questions for revision.
+        </p>
+        <div class="pyq-meta">
+          <span>PDF File</span>
+          <span>Semester Paper</span>
+        </div>
+        <div class="button-row">
+          <button class="open-btn">View Paper</button>
+          <button class="download-btn">Download</button>
+        </div>
+      </article>
+
+      <article class="pyq-card">
+        <div class="tag-row">
+          <span class="tag subject">Statistics</span>
+          <span class="tag year">2025</span>
+          <span class="tag paper">Mid Semester</span>
+        </div>
+        <h3>Statistics 2025 PYQ</h3>
+        <p>
+          Practice paper with numerical questions, tables, averages, and data interpretation.
+        </p>
+        <div class="pyq-meta">
+          <span>PDF File</span>
+          <span>University Paper</span>
+        </div>
+        <div class="button-row">
+          <button class="open-btn">View Paper</button>
+          <button class="download-btn">Download</button>
+        </div>
+      </article>
+
+      <article class="pyq-card">
+        <div class="tag-row">
+          <span class="tag subject">Computer Fundamentals</span>
+          <span class="tag year">2026</span>
+          <span class="tag paper">Final Exam</span>
+        </div>
+        <h3>Computer Fundamentals 2026 PYQ</h3>
+        <p>
+          Includes system basics, file handling, MS Office concepts, and theory questions.
+        </p>
+        <div class="pyq-meta">
+          <span>PDF File</span>
+          <span>Final Paper</span>
+        </div>
+        <div class="button-row">
+          <button class="open-btn">View Paper</button>
+          <button class="download-btn">Download</button>
+        </div>
+      </article>
+
+      <article class="pyq-card">
+        <div class="tag-row">
+          <span class="tag subject">Macroeconomics</span>
+          <span class="tag year">2025</span>
+          <span class="tag paper">Final Exam</span>
+        </div>
+        <h3>Macroeconomics 2025 Question Paper</h3>
+        <p>
+          Covers national income, inflation, fiscal policy, and macroeconomic theory.
+        </p>
+        <div class="pyq-meta">
+          <span>PDF File</span>
+          <span>Semester Paper</span>
+        </div>
+        <div class="button-row">
+          <button class="open-btn">View Paper</button>
+          <button class="download-btn">Download</button>
+        </div>
+      </article>
+
+      <article class="pyq-card">
+        <div class="tag-row">
+          <span class="tag subject">Environmental Studies</span>
+          <span class="tag year">2024</span>
+          <span class="tag paper">Internal Exam</span>
+        </div>
+        <h3>Environmental Studies 2024 PYQ</h3>
+        <p>
+          Includes sustainability, pollution, biodiversity, and awareness-based questions.
+        </p>
+        <div class="pyq-meta">
+          <span>PDF File</span>
+          <span>Internal Paper</span>
+        </div>
+        <div class="button-row">
+          <button class="open-btn">View Paper</button>
+          <button class="download-btn">Download</button>
+        </div>
+      </article>
+
+      <article class="pyq-card">
+        <div class="tag-row">
+          <span class="tag subject">Mathematical Methods</span>
+          <span class="tag year">2023</span>
+          <span class="tag paper">Final Exam</span>
+        </div>
+        <h3>Mathematical Methods 2023 PYQ</h3>
+        <p>
+          Contains questions on functions, derivatives, optimization, and applied math problems.
+        </p>
+        <div class="pyq-meta">
+          <span>PDF File</span>
+          <span>University Paper</span>
+        </div>
+        <div class="button-row">
+          <button class="open-btn">View Paper</button>
+          <button class="download-btn">Download</button>
+        </div>
+      </article>
+    </section>
+  </body>
+</html>

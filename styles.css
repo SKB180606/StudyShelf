@@ -1,0 +1,257 @@
+:root {
+  --primary: #7aa6a1;
+  --secondary: #f6d7a7;
+  --accent: #b8e0d2;
+  --accent2: #f2c6c2;
+  --accent3: #d8c6f2;
+  --bg: #fffdf9;
+  --card: #ffffff;
+  --text: #2d2d2d;
+  --muted: #6f6f6f;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+  --radius: 24px;
+  --pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #f0ebe2;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #b8e0d2, #f6d7a7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5c6f68;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.logo p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-btn {
+  border: none;
+  background: #a8cfc8;
+  color: #23413c;
+  padding: 10px 18px;
+  border-radius: var(--pill);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-left h1 {
+  font-size: 52px;
+  line-height: 1.1;
+  margin: 16px 0;
+}
+
+.hero-left h1 span {
+  color: #7aa6a1;
+}
+
+.hero-left p {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 560px;
+}
+
+.badge {
+  display: inline-block;
+  background: #fce7e4;
+  color: #8b5e5a;
+  padding: 8px 14px;
+  border-radius: var(--pill);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 10px;
+  border-radius: var(--pill);
+  box-shadow: var(--shadow);
+  margin: 24px 0 18px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  padding: 8px 10px;
+  background: transparent;
+}
+
+.search-box button {
+  border: none;
+  background: #a8cfc8;
+  color: #23413c;
+  border-radius: var(--pill);
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.dropdown-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap::after {
+  content: "⌄";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.select-wrap select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  outline: none;
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: var(--pill);
+  padding: 14px 44px 14px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.select-wrap select:disabled {
+  background: #f7f3ee;
+  color: #9c9c9c;
+  cursor: not-allowed;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  border: none;
+  padding: 12px 20px;
+  border-radius: var(--pill);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #a8cfc8;
+  color: #23413c;
+}
+
+.secondary-btn {
+  background: white;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.hero-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.feature-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+
+.feature-card h3 {
+  margin: 0 0 10px;
+  font-s

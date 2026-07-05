@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyShelf Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #fffaf4;
+      --card: #ffffff;
+      --soft: #f8f1e8;
+      --border: #eadfce;
+      --text: #223127;
+      --muted: #6b7b72;
+      --green: #2f6b52;
+      --green-dark: #1f503c;
+      --shadow: 0 12px 35px rgba(34, 49, 39, 0.08);
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fffaf4 0%, #f7efe4 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+    }
+
+    .logo h2 {
+      font-size: 1.5rem;
+      color: var(--green);
+    }
+
+    .logo p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .back-link {
+      color: var(--green);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .login-wrapper {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 5% 50px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 36px 32px;
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .login-card h1 {
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .login-subtext {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.25s ease;
+    }
+
+    .form-group input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(47, 107, 82, 0.10);
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .remember input {
+      accent-color: var(--green);
+    }
+
+    .forgot-link {
+      color: var(--green);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .login-btn {
+      width: 100%;
+      border: none;
+      background: var(--green);
+      color: white;
+      padding: 15px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      margin-bottom: 18px;
+    }
+
+    .login-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0 18px;
+      color: #96a399;
+      font-size: 0.85rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--green);
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .signup-text {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .signup-text a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .login-card {
+        padding: 28px 20px;
+        border-radius: 22px;
+      }
+
+      .login-card h1 {
+        font-size: 1.7rem;
+      }
+
+      .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <h2>StudyShelf</h2>
+      <p>Your semester, organized.</p>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </header>
+
+  <main class="login-wrapper">
+    <section class="login-card">
+      <span class="login-badge">Student Login</span>
+      <h1>Welcome back</h1>
+      <p class="login-subtext">
+        Log in to access your notes, syllabus, previous year questions, and saved study resources.
+      </p>
+
+      <form>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="Enter your email" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" />
+        </div>
+
+        <div class="form-row">
+          <label class="remember">
+            <input type="checkbox" />
+            <span>Remember me</span>
+          </label>
+
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <div class="divider">or</div>
+
+        <button type="button" class="secondary-btn">Continue with Google</button>
+
+        <p class="signup-text">
+          Don’t have an account?
+          <a href="#">Create account</a>
+        </p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

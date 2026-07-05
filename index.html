@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyShelf</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">
+        <div class="logo-box">
+          <i data-lucide="book-open"></i>
+        </div>
+        <div>
+          <h2>StudyShelf</h2>
+          <p>Your semester, organized.</p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#">Notes</a>
+        <a href="#">PYQs</a>
+        <a href="#">Sell Notes</a>
+      </nav>
+
+      <button class="login-btn">Login</button>
+    </header>
+
+    <main class="hero">
+      <section class="hero-left">
+        <span class="badge">🌼 Made for Delhi University students</span>
+
+        <h1>
+          Study Smarter. <span>Share Smarter.</span>
+        </h1>
+
+        <p>
+          Buy and sell notes, explore previous year question papers, and keep
+          your semester sorted in one simple place.
+        </p>
+
+        <div class="search-box">
+          <input type="text" placeholder="Search notes, subjects, PYQs..." />
+          <button>Search</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="dropdown-group">
+            <label for="course">Choose Course</label>
+            <div class="select-wrap">
+              <select id="course">
+                <option value="">Select course</option>
+                <option value="bcom">BCom</option>
+                <option value="bsc">BSc</option>
+                <option value="ba">BA</option>
+                <option value="bms">BMS</option>
+                <option value="economics">Economics</option>
+                <option value="cs">Computer Science</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dropdown-group" id="semester-group">
+            <label for="semester">Choose Semester</label>
+            <div class="select-wrap">
+              <select id="semester" disabled>
+                <option value="">First choose course</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dropdown-group full-width">
+            <label for="college">Choose DU College</label>
+            <div class="select-wrap">
+              <select id="college">
+                <option value="">Select DU college</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <button class="primary-btn">Browse Notes</button>
+          <button class="secondary-btn">Explore PYQs</button>
+        </div>
+      </section>
+
+      <section class="hero-right">
+        <div class="feature-card peach">
+          <h3>📚 Notes</h3>
+          <p>Organized notes from real DU students.</p>
+        </div>
+
+        <div class="feature-card butter">
+          <h3>✨ New Uploads</h3>
+          <p>Fresh study material added regularly.</p>
+        </div>
+
+        <div class="feature-card mint">
+          <h3>🌿 Semester Wise</h3>
+          <p>Pick course, semester, and college easily.</p>
+        </div>
+
+        <div class="feature-card blush">
+          <h3>📝 PYQs</h3>
+          <p>Simple access to previous year question papers.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
